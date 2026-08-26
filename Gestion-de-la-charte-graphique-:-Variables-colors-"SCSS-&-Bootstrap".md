@@ -14,12 +14,13 @@ $white: #ffffff;
 ```
 
 Ensuite, dans les fichiers SCSS, utiliser les variables et non les codes hexadécimaux :
-
+```css
 .card {
 background: $background;
 color: $text;
 border-color: $primary;
 }
+```
 
 **A éviter**
 Ne pas écrire directement #ef7308 dans les composants. 
@@ -30,8 +31,10 @@ Garder des noms sémantiques cohérents : $primary, $secondary, $text, etc.
 - Couleurs navbar wagon — à supprimer à terme :
 Ces variables peuvent encore être utilisées par certains composants/templates Le Wagon. Ne pas les utiliser pour les nouveaux développements.
 // Legacy Le Wagon colors — à supprimer plus tard
+```css
 $red: #FD1015;
 $blue: #0D6EFD;
 $yellow: #FFC65A;
 $gray: #0E0000;
 $light-gray: #F4F4F4;
+```
