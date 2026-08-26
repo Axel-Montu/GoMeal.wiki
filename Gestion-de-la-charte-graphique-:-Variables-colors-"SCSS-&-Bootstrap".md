@@ -16,9 +16,9 @@ $white: #ffffff;
 Ensuite, dans les fichiers SCSS, utiliser les variables et non les codes hexadécimaux :
 ```css
 .card {
-background: $background;
-color: $text;
-border-color: $primary;
+  background: $background;
+  color: $text;
+  border-color: $primary;
 }
 ```
 
