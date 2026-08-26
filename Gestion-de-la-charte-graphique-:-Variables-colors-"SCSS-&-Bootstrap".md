@@ -4,13 +4,13 @@ Règle générale : une seule source de vérité pour toute la charte graphique
 => Les couleurs globales sont déclarées dans :  app/assets/stylesheets/config/_colors.scss ,  👍 
 
 ```css
-$primary: #ef7308;\
-$secondary: #173f25;\
-$background: #fbfaf7;\
-$light-green: #edf5ef;\
-$text: #2c2928;\
-$light-text: #747b77;\
-$white: #ffffff;\
+$primary: #ef7308;
+$secondary: #173f25;
+$background: #fbfaf7;
+$light-green: #edf5ef;
+$text: #2c2928;
+$light-text: #747b77;
+$white: #ffffff;
 ```
 
 Ensuite, dans les fichiers SCSS, utiliser les variables et non les codes hexadécimaux :
