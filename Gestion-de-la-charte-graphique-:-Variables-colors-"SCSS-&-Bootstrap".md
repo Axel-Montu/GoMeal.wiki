@@ -1,7 +1,7 @@
 **Bonnes pratiques pour utiliser les « variables colors » :**
 
 Règle générale : une seule source de vérité pour toute la charte graphique 
-=> Les couleurs globales sont déclarées dans :  app/assets/stylesheets/config/_colors.scss ,  👍 
+=> Les couleurs globales sont déclarées dans :  `app/assets/stylesheets/config/_colors.scss` ,  👍 
 
 ```css
 $primary: #ef7308;
