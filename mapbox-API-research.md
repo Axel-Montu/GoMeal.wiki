@@ -49,8 +49,7 @@
 	| `geometries` | `geojson` | `polyline` |
 	| `overview` | `full` | the default `simplified` cuts corners  |
 	
-	🔴**Longitude first.** Mapbox wants `lon,lat`. Almost everything else says
-`lat,lon` — including `navigator.geolocation` (the browser one).
+	🔴**Longitude first.** Mapbox wants `lon,lat`.unlike `navigator.geolocation` (the browser one whic does the other way).
 	
 	## 3. What comes back, and what do we keep?
 	
