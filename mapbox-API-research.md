@@ -136,31 +136,6 @@ Cost: one server round-trip before first render.
 The proof below calls it from the browser on purpose — it is a throwaway that
 tests the API, not the architecture.
 
-## 6. What fails silently?
-
-None of these raise an error.
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| Route drawn in the wrong part of the world | `lat,lon` sent instead of `lon,lat` | swap the order at the call site |
-| Blank space where the map should be | container has no CSS height | set the height in a `.scss` file |
-| Map loads keep running after leaving the page | Turbo kept the old map alive | `map.remove()` in `disconnect()` |
-| `features[0]` is undefined | no walking route between the points | test the array before reading it |
-| Markers and controls misplaced | MapLibre stylesheet not loaded | add the `maplibre-gl.css` link |
-
-🔴 **Do not use the OSRM demo server** as a routing fallback.
-`router.project-osrm.org` **ignores the profile**. Tested on 27/08/2026 with the
-same pair of coordinates:
-
-| Profile requested | Distance | Duration | Implied speed |
-|---|---|---|---|
-| `foot` | 1921 m | 339 s | 20.4 km/h |
-| `walking` | 1921 m | 339 s | 20.4 km/h |
-| `driving` | 1921 m | 339 s | 20.4 km/h |
-| `bike` | 1921 m | 339 s | 20.4 km/h |
-
-Four profiles, one answer, at car speed. It returns `"code": "Ok"` every time.
-
 ---
 
 ## The proof
