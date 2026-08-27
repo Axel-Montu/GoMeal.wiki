@@ -1,38 +1,36 @@
-# Mapbox research — drawing a walking route between two points
+Mapbox research — drawing a walking route between two points
 	
-> 	Deliverable of the research task. [GH issue #47](Axel-Montu/GoMeal#47)
-> 	
->	
-> 	Checked against the Mapbox docs on 27/08/2026. 
+Deliverable of the research task. [GH issue #47](Axel-Montu/GoMeal#47)
+Checked against the Mapbox docs on 27/08/2026. 
 	
-	---
+---
 	
-	## The short version
+## The short version
 	
-	Two different Mapbox products are involved:
+Two different Mapbox products are involved:
 	
-	| | Product | What it does | Where it runs |
-	|---|---|---|---|
-	| **1** | **Directions API** | Computes the route. Returns JSON. Draws nothing | Server |
-	| **2** | **Mapbox GL JS** | Displays a map. Computes nothing | Browser |
+| | Product | What it does | Where it runs |
+|---|---|---|---|
+| **1** | **Directions API** | Computes the route. Returns JSON. Draws nothing | Server |
+| **2** | **Mapbox GL JS** | Displays a map. Computes nothing | Browser |
 	
-	 The first one gives you a line, the second one draws it.
+ The first one gives you a line, the second one draws it.
 	
-	---
+---
 	
-	## 1. Which product calculates, which one displays?
+## 1. Which product calculates, which one displays?
 	
-	**Directions API** is a plain HTTP endpoint. You give it two coordinates, it
-	gives you back a distance, a duration, and the shape of the path. It has no
-	visual output whatsoever.
+**Directions API** is a plain HTTP endpoint. You give it two coordinates, it
+gives you back a distance, a duration, and the shape of the path. It has no
+visual output whatsoever.
 	
-	**Mapbox GL JS** is a JavaScript library that renders a map in the browser. It
-	knows nothing about routing — you hand it a shape, it paints it.
+**Mapbox GL JS** is a JavaScript library that renders a map in the browser. It
+knows nothing about routing — you hand it a shape, it paints it.
 	
-	A third product, the **Static Images API**, returns a flat PNG with the route
-	burned into it. No JavaScript at all. We are not using it in the scope of GoMeal v1, it would be useful in a future version if the map ever needs to work in an email or a PDF.
+A third product, the **Static Images API**, returns a flat PNG with the route
+burned into it. No JavaScript at all. We are not using it in the scope of GoMeal v1, it would be useful in a future version if the map ever needs to work in an email or a PDF.
 	
-	## 2. What do we send, and in which order?
+## 2. What do we send, and in which order?
 	
 	```
 	GET https://api.mapbox.com/directions/v5/mapbox/walking/
@@ -42,16 +40,16 @@
 	    &access_token=pk.xxxxx
 	```
 	
-	| Part | Value | what is the default one (we don't use it)|
-	|---|---|---|
-	| profile | `mapbox/walking` | `driving` |
-	| coordinates | `lon,lat` pairs joined by `;` | see the warning below |
-	| `geometries` | `geojson` | `polyline` |
-	| `overview` | `full` | the default `simplified` cuts corners  |
+| Part | Value | what is the default one (we don't use it)|
+|---|---|---|
+| profile | `mapbox/walking` | `driving` |
+| coordinates | `lon,lat` pairs joined by `;` | see the warning below |
+| `geometries` | `geojson` | `polyline` |
+| `overview` | `full` | the default `simplified` cuts corners  |
 	
-	🔴**Longitude first.** Mapbox wants `lon,lat`.unlike `navigator.geolocation` (the browser one whic does the other way).
+🔴**Longitude first.** Mapbox wants `lon,lat`.unlike `navigator.geolocation` (the browser one whic does the other way).
 	
-	## 3. What comes back, and what do we keep?
+## 3. What comes back, and what do we keep?
 	
 	```json
 	{
@@ -69,35 +67,35 @@
 	}
 	```
 	
-	Three fields matter:
+Three fields matter:
 	
-	- **`distance`** : metres, as a float.
-	- **`duration`** : **seconds**, as a float. `611.7` is 10.2 minutes. Round up
-	  when displaying: a user told "10 min" who takes 11 has been lied to.
-	- **`geometry`** : already a GeoJSON `LineString`. It goes straight into GL JS
-	  with no conversion.
-	
-	
-	
-	🔴 **`code` is not the HTTP status.** A request that finds no walking path
-	returns **HTTP 200** with `"code": "NoRoute"` and an empty `routes` array.
-	Checking `response.ok` is not enough — `routes[0]` then blows up on `nil`. The
-	other values worth handling are `NoSegment` (a coordinate is nowhere near a
-	walkable road) and `InvalidInput`.
-	
-	## 4. What does it cost, and which token?
-	
-	| Product | Free per month | We consume |
-	|---|---|---|
-	| Directions API | 100,000 requests | 1 per confirmed match |
-	| GL JS map loads | 50,000 loads | 1 per itinerary screen shown |
+- **`distance`** : metres, as a float.
+- **`duration`** : **seconds**, as a float. `611.7` is 10.2 minutes. Round up
+  when displaying: a user told "10 min" who takes 11 has been lied to.
+- **`geometry`** : already a GeoJSON `LineString`. It goes straight into GL JS
+ with no conversion.
 	
 	
 	
-	**An account and a payment card are mandatory. A card is not**
+🔴 **`code` is not the HTTP status.** A request that finds no walking path
+returns **HTTP 200** with `"code": "NoRoute"` and an empty `routes` array.
+Checking `response.ok` is not enough — `routes[0]` then blows up on `nil`. The
+other values worth handling are `NoSegment` (a coordinate is nowhere near a
+walkable road) and `InvalidInput`.
+	
+## 4. What does it cost, and which token?
+	
+| Product | Free per month | We consume |
+|---|---|---|
+| Directions API | 100,000 requests | 1 per confirmed match |
+| GL JS map loads | 50,000 loads | 1 per itinerary screen shown |
 	
 	
-	**`config/importmap.rb`**
+	
+**An account and a payment card are mandatory. A card is not**
+	
+	
+**`config/importmap.rb`**
 	
 	```ruby
 	pin "mapbox-gl", to: "https://cdn.jsdelivr.net/npm/mapbox-gl@3/+esm"
@@ -206,12 +204,12 @@
 	```
 
 	
-	---
+---
 	
-	## Sources
+## Sources
 	
-	- [Directions API](https://docs.mapbox.com/api/navigation/directions/) — endpoint, parameters, response, limits
-	- [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/guides/) — v3.29.0, CDN URLs, map setup
-	- [Pricing](https://www.mapbox.com/pricing) — free tiers, read 27/08/2026
+- [Directions API](https://docs.mapbox.com/api/navigation/directions/) — endpoint, parameters, response, limits
+- [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/guides/) — v3.29.0, CDN URLs, map setup
+- [Pricing](https://www.mapbox.com/pricing) — free tiers, read 27/08/2026
 	
-	*v01 — 27/08/2026*
+*v01 — 27/08/2026*
